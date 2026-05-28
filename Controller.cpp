@@ -286,6 +286,7 @@ void  Controller::LifterUp()
     delay(300);
     servo.detach();
     delay(10);
+    _carryingCargo = true;
 }
 
 void  Controller::LifterDown()
@@ -296,6 +297,7 @@ void  Controller::LifterDown()
     delay(300);
     servo.detach();
     delay(10);
+    _carryingCargo = false;
 }
 
 bool Controller::RFIDRead()
@@ -413,7 +415,7 @@ void Controller::LineTrace() {
         if (correction > maxCorrection) correction = maxCorrection;
         if (correction < -maxCorrection) correction = -maxCorrection;
 
-        int basePower = (currentPosition == eWareHousePosition) ? Power - 20 : Power;
+        int basePower = _carryingCargo ? Power - CARGO_POWER_REDUCTION : Power;
 
         float leftPower = basePower + correction;
         float rightPower = basePower - correction;

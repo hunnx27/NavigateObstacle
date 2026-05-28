@@ -27,6 +27,11 @@
 // 권장 범위 0.5 ~ 1.0. 0.5 미만은 정지마찰을 못 이겨 모터가 안 돌 수 있음.
 #define SPEED_SCALE 0.6f
 
+// 팔레트 적재 시 라인트레이싱 base PWM 감속량 (Power 에서 이 값만큼 뺌).
+// 기본 Power=110 기준 33 = 약 30% 감속. 흔들림 더 잡으려면 키우고(예: 44=40%),
+// 너무 느리면 줄이세요. SPEED_SCALE 까지 곱해지므로 너무 키우면 정지마찰 못 이김.
+#define CARGO_POWER_REDUCTION 33
+
 // 시작 RFID 가 놓인 그리드 좌표 (col=x, row=y) + 부팅 직후 로봇 heading.
 // 시작 위치는 그리드 진입선 한 칸 뒤 (x = -1). 첫 forward 가 (0, 3) 으로 진입.
 // lookupConn 에 (-1, 3) → CONN_E 특수 케이스 정의되어 있음.
@@ -138,6 +143,7 @@ private:
     int8_t _blockedAtX = -128;              // 직전에 장애물로 막힌 좌표 (-128 = 없음)
     int8_t _blockedAtY = -128;
     uint8_t _blockedDirBit = 0;             // 막힌 방향의 CONN_* 비트
+    bool _carryingCargo = false;            // 팔레트 적재 중 여부 (LifterUp/Down 에서 토글). 적재 시 라인트레이싱 감속.
 
 public:
     bool enableObstacleAvoidance = true;
